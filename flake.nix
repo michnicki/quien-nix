@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     src = {
-      url = "github:retlehs/quien/v0.12.0";
+      url = "github:retlehs/quien/v0.13.0";
       flake = false;
     };
   };
@@ -14,14 +14,14 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        version = "0.12.0";
+        version = "0.13.0";
       in
       {
         packages.default = pkgs.buildGoModule {
           pname = "quien";
           inherit version src;
 
-          vendorHash = "sha256-7gP6eN+lF90kSltQMHkVTTanogEAtbLnENdZTF9f98c=";
+          vendorHash = "sha256-OaVDmzR606f+KgIxcvg/o07QtxUhE0WOwR+mCm1CddE=";
 
           ldflags = [
             "-s"
